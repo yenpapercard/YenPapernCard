@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: yen-paper-card
+    runtime: ruby
+    plan: free
+    region: singapore
+    buildCommand: "bundle install 2>/dev/null || true && ruby db/init_db.rb"
+    startCommand: "ruby server.rb"
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@yenpapercard.vn
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: HOST_EMAIL
+        value: chutiec@yenpapercard.vn
+      - key: HOST_PASSWORD
+        sync: false
